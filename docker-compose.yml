@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  agent:
+    build: .
+    container_name: vlm-computer-use-agent
+    environment:
+      - DISPLAY=:99
+    command: python run_agent.py --task "Open Firefox and search for CS663"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
